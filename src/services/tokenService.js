@@ -1,20 +1,10 @@
-import jwt from "jsonwebtoken";
+import jwt from 'jsonwebtoken';
+import { jwtSecret } from '../config/index.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || "qwerty06";
-const EXPIRES_IN = "3d";
-
-class TokenService {
-  generateToken(userId) {
-    return jwt.sign({ id: userId }, JWT_SECRET, { expiresIn: EXPIRES_IN });
-  }
-  
-  verifyToken(token){
-    return jwt.verify(token , JWT_SECRET ) 
-  }
-
-  extractToken(req){
-    const header = req.headers.authorization || ""
-    return header.startsWith("Bearer ") ? header.slice(7) : null
-  }
+export function generateToken(id) {
+  return jwt.sign({ id }, jwtSecret, { algorithm: 'HS256', expiresIn: '3d' });
 }
-export default new TokenService();
+
+export function verifyToken(token) {
+  return jwt.verify(token, jwtSecret, { algorithms: ['HS256'] });
+}
