@@ -17,7 +17,6 @@ if (!process.env.JWT_SECRET && !parse(source).JWT_SECRET) {
   await writeFile(env, remaining.join('\n').trimEnd() + '\nJWT_SECRET=' + secret + '\n');
 }
 
-// Первое подключение создаёт файл SQLite до применения миграций.
 const { prisma } = await import('../src/config/index.js');
 await prisma.$connect();
 await prisma.$disconnect();
