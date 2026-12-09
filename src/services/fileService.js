@@ -59,7 +59,6 @@ async function removeImage(name) {
   });
 }
 
-// Ссылка на старый файл берётся в той же транзакции, что и изменение записи.
 export async function withImage(file, commit) {
   const newName = file ? await saveImage(file) : undefined;
   let result;
