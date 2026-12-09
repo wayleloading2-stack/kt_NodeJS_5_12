@@ -5,7 +5,6 @@ import { HttpError } from '../middleware/errorHandler.js';
 import { parseId, validate } from '../middleware/validate.js';
 import { receiveImage, withImage } from '../services/fileService.js';
 
-// Товары и публикации подчиняются одним правилам доступа и работы с файлами.
 export function resourceRouter({ model, ownerKey, schema, include, fields = data => data, present = value => value }) {
   const router = Router();
   router.param('id', parseId);
